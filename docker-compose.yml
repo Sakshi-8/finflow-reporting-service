@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  reporting-service:
+    build: .
+    container_name: finflow-reporting-service
+    ports:
+      - "8006:8006"
+    environment:
+      AUTH_SERVICE_URL: http://host.docker.internal:8001
+      WALLET_SERVICE_URL: http://host.docker.internal:8002
+      PAYMENT_SERVICE_URL: http://host.docker.internal:8003
+      KYC_SERVICE_URL: http://host.docker.internal:8005
+      SERVICE_PORT: 8006
+
+networks:
+  default:
+    name: finflow-reporting-network
